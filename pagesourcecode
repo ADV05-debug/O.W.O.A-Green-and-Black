@@ -1,0 +1,241 @@
+<html>
+<head>
+  <meta content="authenticity_token" name="csrf-param" />
+<meta content="7+/Mk/mPxiaWhKKNg9uVkXLNZwBCOYKJzmMcO9UydS0=" name="csrf-token" />
+  <script src="/javascripts/page_init.js"></script>
+  <title>
+  OWOA GREEN AND BLACK
+  </title>
+  <script src="https://browser.sentry-cdn.com/7.119.2/bundle.min.js" crossorigin="anonymous" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.Sentry) return;
+    Sentry.init({
+      dsn: 'https://HyVVhcsEh7YFCPoHcyMYW1dv@s2389272.eu-fsn-3.betterstackdata.com/2389272',
+      release: "5700",
+      environment: "production",
+      sampleRate: 1.0,
+      tracesSampleRate: 0,
+      autoSessionTracking: false,
+      attachStacktrace: true,
+      defaultIntegrations: false,
+      integrations: [
+        new Sentry.Integrations.InboundFilters(),
+        new Sentry.Integrations.FunctionToString(),
+        new Sentry.Integrations.GlobalHandlers({ onerror: true, onunhandledrejection: true }),
+        new Sentry.Integrations.Dedupe(),
+        new Sentry.Integrations.HttpContext()
+      ],
+      initialScope: {
+        tags: {
+          game_id: 69612,
+          engine_release: "5700",
+          mode: "embed"
+        }
+      },
+      ignoreErrors: [
+        'ResizeObserver loop limit exceeded',
+        'ResizeObserver loop completed with undelivered notifications.',
+        'Non-Error promise rejection captured',
+        "evaluating 'context.getImageData'",
+        /transient activation/i
+      ]
+    });
+  });
+</script>
+
+  <script src="/javascripts/jquery-1.8.3.min.js"></script>
+  <script src="https://cdn.pubnub.com/sdk/javascript/pubnub.4.21.2.js"></script>
+  <script src="/javascripts/rtc-pubnub.js"></script>
+  <script src="/javascripts/rtc-signal.js?v=1"></script>
+  <script src="/javascripts/rtc-xirsys.js"></script>
+  <script src="/javascripts/flowAudio.js"></script>
+  <script src="/javascripts/nightloop_runtime.js"></script>
+  <script src="/javascripts/flowlab_bridge.js?v=5"></script>
+	<meta id="viewport" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+	<meta name="apple-mobile-web-app-capable" content="yes">
+
+  <script type="text/javascript">
+//<![CDATA[
+window.FlowlabRenderer = 'batch';
+//]]>
+</script>
+    <script type="text/javascript" src="https://releases.flowlab.io/5700.js"></script>
+	<script>
+		window.addEventListener ("touchmove", function (event) { event.preventDefault (); }, { capture: false, passive: false });
+		if (typeof window.devicePixelRatio != 'undefined' && window.devicePixelRatio > 2) {
+			var meta = document.getElementById ("viewport");
+			meta.setAttribute ('content', 'width=device-width, initial-scale=' + (2 / window.devicePixelRatio) + ', user-scalable=no');
+		}
+    // don't leave page on backspace
+    window.addEventListener('keydown',function(e){if(e.keyIdentifier=='U+0008'||e.keyIdentifier=='Backspace'||e.keyCode==8){if(e.target==document.body){e.preventDefault();return false;}}},true);
+
+    flowAudio = new FlowAudio();
+    var page_theme = {};
+    var favorited = false;
+    var gameEl;
+    
+    // on load
+    const pageSetup = function() {
+      gameEl = document.getElementById('builder');
+    }
+
+    if (document.readyState !== 'loading') {
+      pageSetup();
+    } else {
+      document.addEventListener('DOMContentLoaded', pageSetup);
+    }
+
+    // Haxe mockups for dealing with cross-compiled expressions
+    var Std = { 
+      string: function(str) { return str + ""; }
+    }
+
+    class HxOverrides {
+      static substr(s,pos,len) {
+        if(len == null) {
+          len = s.length;
+        } else if(len < 0) {
+          if(pos == 0) {
+            len = s.length + len;
+          } else {
+            return "";
+          }
+        }
+        return s.substr(pos,len);
+      }
+      static now() {
+        return Date.now();
+      }
+    }
+    function toggleCursor(showMouse) {
+      if (showMouse) {
+        console.log("[+] show mouse cursor");
+        cursorHidden = false;
+        validateCursorState();
+        removeCursorValidation();
+        document.getElementById("builder").style.cursor = 'auto'; 
+      } else {
+        console.log("[-] hide mouse cursor");
+        cursorHidden = true;
+        validateCursorState();
+        addCursorValidation();
+      }
+    }
+    function addCursorValidation() {
+      gameEl.addEventListener("mousedown", validateCursorState);
+      gameEl.addEventListener("mouseover", validateCursorState);
+      console.log("cursor validation: on");
+      cursorValidateTimer = setTimeout(validateCursorState, 1000);
+    }
+    function removeCursorValidation() {
+      gameEl.removeEventListener("mousedown", validateCursorState);
+      gameEl.removeEventListener("mouseover", validateCursorState);
+      console.log("cursor validation: off");
+      if (cursorValidateTimer) {
+        clearTimeout(cursorValidateTimer);
+      }
+    }
+    // various events can ruin our toggleCursor state - stage mouse events during
+    // loading, buttonMode sprites, etc
+    function validateCursorState() {
+      //console.log("cursor validate hidden:"+cursorHidden);
+      var b = document.getElementById('builder');
+      if (b && cursorHidden && b.style.cursor != 'none') {
+        b.style.cursor = 'none'; 
+        //console.log("cursor FIX**");
+      }
+    }
+	</script>
+	<style>
+		html,body { margin: 0; padding: 0; height: 100%; }
+		#openfl-content { background: #000000; width: 100%; height: 100%; }
+    @font-face {                                                                
+      font-family: 'D-DIN';                                                     
+      src: url('assets/D-DIN.eot?#iefix') format('embedded-opentype'),          
+      url('/html5/bin/assets/D-DIN.woff') format('woff'),                                  
+      url('/html5/bin/assets/D-DIN.ttf') format('truetype'),                               
+      url('/html5/bin/assets/D-DIN.svg#D-DIN') format('svg');                              
+      font-weight: normal;                                                      
+      font-style: normal;                                                       
+    }   
+    @font-face {
+      font-family: 'Whitney-Book';
+      src: url('/html5/bin/assets/Whitney-Book.eot');
+      src: url('/html5/bin/assets/Whitney-Book.eot?#iefix') format('embedded-opentype'),
+          url('/html5/bin/assets/Whitney-Book.woff2') format('woff2'),
+          url('/html5/bin/assets/Whitney-Book.woff') format('woff'),
+          url('/html5/bin/assets/Whitney-Book.svg#Whitney-Book') format('svg');
+      font-weight: 500;
+      font-style: normal;
+    }
+  html, body {
+    margin: 0;
+  }
+  #builder {
+    outline:none;
+    width: 768.0px;
+    height: 704.0px;
+  }
+  .center  {
+    margin:auto;
+    text-align:center;
+  }
+  #link {
+    font-family: Verdana, Helvetica, Sans-Serif;
+    font-size: 9px;
+    color: #999;
+  }
+  #message {
+    font-family: Verdana, Helvetica, Sans-Serif;
+    font-size:16px;
+    color: #999;
+  }
+</style>
+</head>
+<body>
+<div id="game" class="center">
+    <div id="builder" oncontextmenu="return false;" class="center"></div>
+    <!--
+      <div id="link">Built with Flowlab, the <a target="_blank" href="http://flowlab.io">online game maker.</a></div>
+    -->
+</div>
+<script type="text/javascript">
+  var rtcPubNub = new RtcSignal();
+  var rtcXirsys = new RtcXirsys();
+  lime.embed ("Flowlab", "builder", 0, 0, { 
+    rootPath: "/html5/bin", 
+    parameters: { 
+      auth_token: "",
+      game: "69612",
+      asset_root: 'assets',
+      splash: "",
+      splash_bg: null,
+      splash_bar: null,
+      splash_logo: false,
+      splash_logo_x: null,
+      splash_logo_y: null,
+      uid: "",
+      mode: "embed",
+      chrome: !!window.chrome,
+      membership: "",
+      send_events: false,
+      viewW: "768.0",
+      viewH: "704.0"
+    }
+  });
+  window.addEventListener('keydown', function(e) {
+    // prevent space and arrow up/down from scrolling page
+    if((e.keyCode == 32 || e.keyCode == 38 || e.keyCode == 40)
+      && e.target == document.body) {
+      e.preventDefault();
+    }
+  });
+  // stub this out
+  function displayConnectionStatus(msg, state) {
+    console.log("connection status:"+msg+"/"+state);
+  }
+ </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"3dcf4975bb0f478c9b9e335118ffd8f6","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
